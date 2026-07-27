@@ -9,15 +9,15 @@ This is a pnpm workspace monorepo with two apps under `apps/`:
 - `apps/web` — React 19 + TypeScript frontend, built with Vite, linted with Oxlint.
 - `apps/api` — NestJS 11 backend, built with the Nest CLI, linted with ESLint, tested with Jest.
 
-Both apps currently exist as their default framework scaffolds (unmodified Vite/React and NestJS starters) — there is no established custom architecture yet beyond the conventions below.
+`apps/api` still exists as its default NestJS scaffold. `apps/web` has Tailwind CSS, react-router-dom, and Vitest + React Testing Library set up, with an atomic-design component structure under `src/components` and pages under `src/pages`.
 
 Note: `apps/api` has its own `pnpm-workspace.yaml` and lockfile in addition to the root ones; install/run commands for the API should still go through the root `pnpm --filter api ...` scripts below.
 
 ## Frontend conventions (apps/web)
 
-- **Atomic design**: structure components by atoms → molecules → organisms → templates → pages. Keep components small and composed from lower tiers rather than duplicating markup.
-- **Tailwind CSS** is the styling approach. Tailwind is not yet installed in `apps/web` — set it up (with the Vite plugin) before writing Tailwind classes if it's missing.
-- **Every component needs tests covering its essentials** (rendering, key props/variants, user interactions) — a component isn't done until it has them. `apps/web` has no test runner configured yet; set one up (e.g. Vitest + React Testing Library) if missing.
+- **Atomic design**: structure components by atoms → molecules → organisms → templates → pages under `src/components/{atoms,molecules,organisms,templates}` and `src/pages`. Keep components small and composed from lower tiers rather than duplicating markup.
+- **Tailwind CSS** (v4, via `@tailwindcss/vite`) is the styling approach. Design tokens live in `src/index.css` under `@theme`.
+- **Every component needs tests covering its essentials** (rendering, key props/variants, user interactions) — a component isn't done until it has them. Tests run with Vitest + React Testing Library, colocated as `*.test.tsx` next to the component.
 
 ## Backend conventions (apps/api)
 
@@ -46,8 +46,9 @@ pnpm lint:web              # oxlint
 pnpm lint:api              # eslint --fix
 pnpm lint                  # both
 
-# Tests (api only — web has no test setup yet)
+# Tests
 pnpm test:api
+pnpm test:web
 ```
 
 For finer-grained control inside `apps/api` (e.g. running a single test, e2e, coverage), use the scripts directly:
