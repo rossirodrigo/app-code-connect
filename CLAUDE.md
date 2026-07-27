@@ -13,6 +13,10 @@ This is a pnpm workspace monorepo with two apps under `apps/`:
 
 Note: `apps/api` has its own `pnpm-workspace.yaml` and lockfile in addition to the root ones; install/run commands for the API should still go through the root `pnpm --filter api ...` scripts below.
 
+## Keeping docs in sync
+
+`README.md` documents the repository for humans (setup, structure, common commands). Whenever the project evolves in a way that changes this file — new apps, changed structure, new/renamed scripts, changed conventions — update `README.md` to match in the same change.
+
 ## Frontend conventions (apps/web)
 
 - **Atomic design**: structure components by atoms → molecules → organisms → templates → pages under `src/components/{atoms,molecules,organisms,templates}` and `src/pages`. Keep components small and composed from lower tiers rather than duplicating markup.
