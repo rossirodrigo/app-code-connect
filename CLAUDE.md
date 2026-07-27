@@ -17,6 +17,7 @@ Note: `apps/api` has its own `pnpm-workspace.yaml` and lockfile in addition to t
 
 - **Atomic design**: structure components by atoms → molecules → organisms → templates → pages under `src/components/{atoms,molecules,organisms,templates}` and `src/pages`. Keep components small and composed from lower tiers rather than duplicating markup.
 - **Tailwind CSS** (v4, via `@tailwindcss/vite`) is the styling approach. Design tokens live in `src/index.css` under `@theme`.
+- **No arbitrary values for font size or color** (e.g. `text-[15px]`, `text-[#e1e1e1]`). For font sizes, use the closest built-in Tailwind scale step (`text-xs`...`text-4xl`) rather than an arbitrary pixel value. For colors, extend `@theme` in `src/index.css` with a named token and use that (e.g. `text-offwhite`) rather than a raw hex/rgb value.
 - **Every component needs tests covering its essentials** (rendering, key props/variants, user interactions) — a component isn't done until it has them. Tests run with Vitest + React Testing Library, colocated as `*.test.tsx` next to the component.
 
 ## Backend conventions (apps/api)

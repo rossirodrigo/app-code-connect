@@ -12,7 +12,7 @@ export function Divider({ children }: DividerProps) {
   return (
     <div className="flex w-full items-center gap-4">
       <hr className="h-0 flex-1 border-t border-cinza-medio" />
-      <span className="whitespace-nowrap text-[15px] text-offwhite">
+      <span className="whitespace-nowrap text-sm text-offwhite">
         {children}
       </span>
       <hr className="h-0 flex-1 border-t border-cinza-medio" />

@@ -7,8 +7,8 @@ export function LoginPage() {
     <AuthLayout media={<AuthHero />}>
       <div className="flex w-full flex-col gap-10">
         <div className="flex flex-col gap-6 text-offwhite">
-          <h1 className="text-[26px] font-semibold lg:text-[31px]">Login</h1>
-          <p className="text-[22px]">Boas-vindas! Faça seu login.</p>
+          <h1 className="text-2xl font-semibold lg:text-3xl">Login</h1>
+          <p className="text-xl">Boas-vindas! Faça seu login.</p>
         </div>
         <LoginForm />
       </div>

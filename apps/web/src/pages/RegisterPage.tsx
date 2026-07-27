@@ -7,8 +7,8 @@ export function RegisterPage() {
     <AuthLayout media={<AuthHero />}>
       <div className="flex w-full flex-col gap-10">
         <div className="flex flex-col gap-6 text-offwhite">
-          <h1 className="text-[26px] font-semibold lg:text-[31px]">Cadastro</h1>
-          <p className="text-[22px]">Olá! Preencha seus dados.</p>
+          <h1 className="text-2xl font-semibold lg:text-3xl">Cadastro</h1>
+          <p className="text-xl">Olá! Preencha seus dados.</p>
         </div>
         <RegisterForm />
       </div>

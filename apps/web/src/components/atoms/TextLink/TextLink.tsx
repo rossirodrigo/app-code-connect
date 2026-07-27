@@ -21,11 +21,11 @@ export function TextLink({
       to={to}
       className={
         className ??
-        `flex items-center gap-3 text-[18px] text-offwhite ${underline ? 'underline decoration-solid' : ''}`
+        `flex items-center gap-3 text-lg text-offwhite ${underline ? 'underline decoration-solid' : ''}`
       }
     >
       <span>{children}</span>
-      {icon ? <span className="material-icons text-[24px]">{icon}</span> : null}
+      {icon ? <span className="material-icons text-2xl">{icon}</span> : null}
     </Link>
   )
 }

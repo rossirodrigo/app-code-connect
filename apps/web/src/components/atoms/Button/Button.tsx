@@ -21,7 +21,7 @@ export function Button({
       {...rest}
     >
       <span>{children}</span>
-      {icon ? <span className="material-icons text-[24px]">{icon}</span> : null}
+      {icon ? <span className="material-icons text-2xl">{icon}</span> : null}
     </button>
   )
 }

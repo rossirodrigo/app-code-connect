@@ -12,7 +12,7 @@ export function SocialButton({ label, icon, onClick }: SocialButtonProps) {
       className="flex flex-col items-center justify-center gap-1"
     >
       <img src={icon} alt="" className="size-8" />
-      <span className="text-[12.5px] text-offwhite">{label}</span>
+      <span className="text-xs text-offwhite">{label}</span>
     </button>
   )
 }

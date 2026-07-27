@@ -19,7 +19,7 @@ export function Checkbox({ label, id, className, ...rest }: CheckboxProps) {
           {...rest}
         />
       </span>
-      <label htmlFor={inputId} className="whitespace-nowrap text-[15px] text-cinza-medio">
+      <label htmlFor={inputId} className="whitespace-nowrap text-sm text-cinza-medio">
         {label}
       </label>
     </div>

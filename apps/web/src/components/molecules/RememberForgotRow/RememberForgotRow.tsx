@@ -21,7 +21,7 @@ export function RememberForgotRow({
       <button
         type="button"
         onClick={onForgotPassword}
-        className="whitespace-nowrap text-[15px] text-offwhite underline"
+        className="whitespace-nowrap text-sm text-offwhite underline"
       >
         Esqueci a senha
       </button>

@@ -17,7 +17,7 @@ export function TextField({ label, id, className, ...rest }: TextFieldProps) {
       <div className="w-full rounded bg-cinza-medio px-4 py-2">
         <input
           id={inputId}
-          className="w-full bg-transparent text-[15px] text-cinza-escuro outline-none placeholder:text-cinza-escuro/70"
+          className="w-full bg-transparent text-sm text-cinza-escuro outline-none placeholder:text-cinza-escuro/70"
           {...rest}
         />
       </div>
