@@ -13,6 +13,18 @@ pnpm install
 
 `apps/api` has its own `pnpm-workspace.yaml` and lockfile in addition to the root ones; install/run commands for the API should still go through the root scripts below.
 
+## API — auth endpoints
+
+`apps/api` exposes an in-memory (no database yet) authentication API under `/auth`:
+
+- `POST /auth/register` — body `{ name, email, password }`, returns an access token and the created user.
+- `POST /auth/login` — body `{ email, password }`, returns an access token and the user.
+- `GET /auth/me` — requires `Authorization: Bearer <token>`, returns the current user.
+
+Set `JWT_SECRET` in the environment to override the default dev secret used to sign tokens.
+
+Interactive Swagger docs are served at `http://localhost:3000/docs` while `pnpm dev:api` is running.
+
 ## Common commands
 
 Run from the repository root:
