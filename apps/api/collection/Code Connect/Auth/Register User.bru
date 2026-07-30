@@ -1,0 +1,23 @@
+meta {
+  name: Register User
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:3000/auth/register
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: 
+}
+
+body:json {
+  {
+    "name": "Ada Lovelace",
+    "email": "ada@example.com",
+    "password": "strongpassword123"
+  }
+}
