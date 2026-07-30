@@ -15,7 +15,7 @@ pnpm install
 
 ## API — auth endpoints
 
-`apps/api` exposes an in-memory (no database yet) authentication API under `/auth`:
+`apps/api` exposes an authentication API under `/auth`, backed by PostgreSQL via TypeORM:
 
 - `POST /auth/register` — body `{ name, email, password }`, returns an access token and the created user.
 - `POST /auth/login` — body `{ email, password }`, returns an access token and the user.
@@ -24,6 +24,22 @@ pnpm install
 Set `JWT_SECRET` in the environment to override the default dev secret used to sign tokens.
 
 Interactive Swagger docs are served at `http://localhost:3000/docs` while `pnpm dev:api` is running.
+
+### Database
+
+Start PostgreSQL (with a persistent `pgdata` volume) from the repo root:
+
+```bash
+docker compose up -d
+```
+
+Copy `apps/api/.env.example` to `apps/api/.env` and adjust as needed — defaults match the compose file, so no changes are required for local development:
+
+```bash
+cp apps/api/.env.example apps/api/.env
+```
+
+`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` configure the connection. In non-production environments the `users` table schema is auto-synced from the entity on startup (`synchronize: true`); this is disabled when `NODE_ENV=production`.
 
 ## Common commands
 

@@ -1,6 +1,8 @@
 import { ConflictException, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { Test, TestingModule } from '@nestjs/testing';
+import { getRepositoryToken } from '@nestjs/typeorm';
+import { User } from '../users/user.entity';
 import { UsersService } from '../users/users.service';
 import { AuthService } from './auth.service';
 
@@ -8,10 +10,39 @@ describe('AuthService', () => {
   let authService: AuthService;
 
   beforeEach(async () => {
+    const users: User[] = [];
+
+    const repositoryMock = {
+      create: jest.fn((input: Partial<User>) => ({ ...input }) as User),
+      save: jest.fn((user: User) => {
+        const saved = { ...user, id: user.id ?? `${users.length + 1}` };
+        users.push(saved);
+        return Promise.resolve(saved);
+      }),
+      createQueryBuilder: jest.fn(() => ({
+        where: jest.fn((_sql: string, params: { email: string }) => {
+          const targetEmail = params.email.toLowerCase();
+          return {
+            getOne: jest.fn(() =>
+              Promise.resolve(
+                users.find(
+                  (user) => user.email.toLowerCase() === targetEmail,
+                ) ?? null,
+              ),
+            ),
+          };
+        }),
+      })),
+      findOne: jest.fn(({ where: { id } }: { where: { id: string } }) =>
+        Promise.resolve(users.find((user) => user.id === id) ?? null),
+      ),
+    };
+
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         AuthService,
         UsersService,
+        { provide: getRepositoryToken(User), useValue: repositoryMock },
         {
           provide: JwtService,
           useValue: { sign: jest.fn().mockReturnValue('signed-token') },
