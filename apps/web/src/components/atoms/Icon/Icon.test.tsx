@@ -10,7 +10,20 @@ describe('Icon', () => {
     expect(icon).toHaveAttribute('aria-hidden', 'true')
   })
 
-  it.each(['arrow_forward', 'assignment', 'login'] as const)(
+  it.each([
+    'arrow_forward',
+    'assignment',
+    'login',
+    'search',
+    'feed',
+    'account_circle',
+    'logout',
+    'code',
+    'share',
+    'chat',
+    'close',
+    'info',
+  ] as const)(
     'renders the %s icon',
     (name) => {
       render(<Icon name={name} />)

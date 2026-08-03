@@ -16,7 +16,7 @@ export function RegisterPage() {
     setError(null)
     try {
       await register({ name, email, password })
-      navigate('/dashboard')
+      navigate('/feed')
     } catch (err) {
       if (axios.isAxiosError(err) && err.response?.status === 409) {
         setError('Este email já está cadastrado.')

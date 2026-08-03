@@ -3,14 +3,14 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 import { useAuth } from '../context/AuthContext'
-import { DashboardPage } from './DashboardPage'
+import { FeedPage } from './FeedPage'
 
 vi.mock('../context/AuthContext')
 
 const mockedUseAuth = vi.mocked(useAuth)
 
-describe('DashboardPage', () => {
-  it('renders the authenticated user name and email', () => {
+describe('FeedPage', () => {
+  it('renders the menu and multiple feed cards', () => {
     mockedUseAuth.mockReturnValue({
       user: { id: '1', name: 'Ana', email: 'ana@test.com' },
       isAuthenticated: true,
@@ -22,15 +22,16 @@ describe('DashboardPage', () => {
 
     render(
       <MemoryRouter>
-        <DashboardPage />
+        <FeedPage />
       </MemoryRouter>,
     )
 
-    expect(screen.getByText(/Ana/)).toBeInTheDocument()
-    expect(screen.getByText('ana@test.com')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Feed' })).toBeInTheDocument()
+    expect(screen.getAllByText('Titulo do post em duas linhas').length).toBeGreaterThan(1)
+    expect(screen.getAllByText('@julio').length).toBeGreaterThan(1)
   })
 
-  it('calls logout when the logout button is clicked', async () => {
+  it('calls logout and navigates to /login when Sair is clicked', async () => {
     const user = userEvent.setup()
     const logout = vi.fn()
     mockedUseAuth.mockReturnValue({
@@ -44,7 +45,7 @@ describe('DashboardPage', () => {
 
     render(
       <MemoryRouter>
-        <DashboardPage />
+        <FeedPage />
       </MemoryRouter>,
     )
 
