@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { Icon, type IconName } from '../Icon/Icon'
 
 type TextLinkProps = {
   to: string
   children: ReactNode
-  icon?: string
+  icon?: IconName
   className?: string
   underline?: boolean
 }
@@ -25,7 +26,7 @@ export function TextLink({
       }
     >
       <span>{children}</span>
-      {icon ? <span className="material-icons text-2xl">{icon}</span> : null}
+      {icon ? <Icon name={icon} className="size-6" /> : null}
     </Link>
   )
 }

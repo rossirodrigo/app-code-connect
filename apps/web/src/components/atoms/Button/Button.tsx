@@ -1,7 +1,8 @@
 import type { ButtonHTMLAttributes } from 'react'
+import { Icon, type IconName } from '../Icon/Icon'
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  icon?: string
+  icon?: IconName
 }
 
 export function Button({
@@ -21,7 +22,7 @@ export function Button({
       {...rest}
     >
       <span>{children}</span>
-      {icon ? <span className="material-icons text-2xl">{icon}</span> : null}
+      {icon ? <Icon name={icon} className="size-6" /> : null}
     </button>
   )
 }
