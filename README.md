@@ -15,7 +15,7 @@ pnpm install
 
 ## API — auth endpoints
 
-`apps/api` exposes an in-memory (no database yet) authentication API under `/auth`:
+`apps/api` exposes an authentication API under `/auth`, backed by PostgreSQL via TypeORM:
 
 - `POST /auth/register` — body `{ name, email, password }`, returns an access token and the created user.
 - `POST /auth/login` — body `{ email, password }`, returns an access token and the user.
@@ -33,6 +33,22 @@ Interactive Swagger docs are served at `http://localhost:3000/docs` while `pnpm 
 - The login and register pages call the API and redirect to a protected `/dashboard` route (guarded by `src/routes/ProtectedRoute.tsx`) on success.
 - In development, `vite.config.ts` proxies `/auth/*` to `http://localhost:3000`, so no CORS setup is needed — run `pnpm dev:api` and `pnpm dev:web` together.
 - To point the web app at a different API origin (e.g. in production), set `VITE_API_URL` (see `apps/web/.env.example`).
+
+### Database
+
+Start PostgreSQL (with a persistent `pgdata` volume) from the repo root:
+
+```bash
+docker compose up -d
+```
+
+Copy `apps/api/.env.example` to `apps/api/.env` and adjust as needed — defaults match the compose file, so no changes are required for local development:
+
+```bash
+cp apps/api/.env.example apps/api/.env
+```
+
+`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` configure the connection. In non-production environments the `users` table schema is auto-synced from the entity on startup (`synchronize: true`); this is disabled when `NODE_ENV=production`.
 
 ## Common commands
 
