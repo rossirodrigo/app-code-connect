@@ -2,8 +2,8 @@ import { useState, type FormEvent } from 'react'
 import { Button } from '../../atoms/Button/Button'
 import { Checkbox } from '../../atoms/Checkbox/Checkbox'
 import { TextField } from '../../atoms/TextField/TextField'
-import { SocialLoginOptions } from '../../molecules/SocialLoginOptions/SocialLoginOptions'
 import { LoginPrompt } from '../../molecules/LoginPrompt/LoginPrompt'
+import { SocialLoginOptions } from '../../molecules/SocialLoginOptions/SocialLoginOptions'
 
 export type RegisterFormValues = {
   name: string
@@ -40,8 +40,8 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
           onChange={(event) => setName(event.target.value)}
         />
         <TextField
-          label="Email"
-          placeholder="Digite seu email"
+          label="E-mail"
+          placeholder="Digite o e-mail do seu usuário"
           type="email"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
@@ -49,6 +49,7 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
         <div className="flex w-full flex-col items-start gap-2">
           <TextField
             label="Senha"
+            placeholder="Digite a sua senha"
             type="password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}

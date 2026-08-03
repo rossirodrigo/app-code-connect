@@ -2,8 +2,8 @@ import { useState, type FormEvent } from 'react'
 import { Button } from '../../atoms/Button/Button'
 import { TextField } from '../../atoms/TextField/TextField'
 import { RememberForgotRow } from '../../molecules/RememberForgotRow/RememberForgotRow'
-import { SocialLoginOptions } from '../../molecules/SocialLoginOptions/SocialLoginOptions'
 import { SignupPrompt } from '../../molecules/SignupPrompt/SignupPrompt'
+import { SocialLoginOptions } from '../../molecules/SocialLoginOptions/SocialLoginOptions'
 
 export type LoginFormValues = {
   identifier: string
@@ -32,14 +32,15 @@ export function LoginForm({ onSubmit }: LoginFormProps) {
     >
       <div className="flex w-full flex-col items-start gap-4">
         <TextField
-          label="Email ou usuário"
-          placeholder="usuario123"
+          label="E-mail"
+          placeholder="Digite o e-mail do seu usuário"
           value={identifier}
           onChange={(event) => setIdentifier(event.target.value)}
         />
         <div className="flex w-full flex-col items-start gap-2">
           <TextField
             label="Senha"
+            placeholder="Digite a sua senha"
             type="password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
