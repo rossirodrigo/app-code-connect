@@ -16,7 +16,7 @@ export function LoginPage() {
     setError(null)
     try {
       await login({ email: identifier, password })
-      navigate('/dashboard')
+      navigate('/feed')
     } catch (err) {
       if (axios.isAxiosError(err) && err.response?.status === 401) {
         setError('Email ou senha inválidos.')
