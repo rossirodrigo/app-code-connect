@@ -25,6 +25,15 @@ Set `JWT_SECRET` in the environment to override the default dev secret used to s
 
 Interactive Swagger docs are served at `http://localhost:3000/docs` while `pnpm dev:api` is running.
 
+## Web — auth integration
+
+`apps/web` integrates with the API's `/auth` endpoints via axios (`src/services`):
+
+- An `AuthProvider` (`src/context/AuthContext.tsx`) holds the current user and access token, persisting the token to `localStorage` and rehydrating it via `GET /auth/me` on load.
+- The login and register pages call the API and redirect to a protected `/dashboard` route (guarded by `src/routes/ProtectedRoute.tsx`) on success.
+- In development, `vite.config.ts` proxies `/auth/*` to `http://localhost:3000`, so no CORS setup is needed — run `pnpm dev:api` and `pnpm dev:web` together.
+- To point the web app at a different API origin (e.g. in production), set `VITE_API_URL` (see `apps/web/.env.example`).
+
 ### Database
 
 Start PostgreSQL (with a persistent `pgdata` volume) from the repo root:
