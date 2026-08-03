@@ -12,4 +12,13 @@ describe('AuthLayout', () => {
     expect(screen.getByText('hero media')).toBeInTheDocument()
     expect(screen.getByText('form content')).toBeInTheDocument()
   })
+
+  it('exposes a single main landmark', () => {
+    render(
+      <AuthLayout media={<div>hero media</div>}>
+        <div>form content</div>
+      </AuthLayout>,
+    )
+    expect(screen.getByRole('main')).toBeInTheDocument()
+  })
 })

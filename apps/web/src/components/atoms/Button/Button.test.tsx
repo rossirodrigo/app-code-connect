@@ -11,7 +11,7 @@ describe('Button', () => {
 
   it('renders an optional trailing icon', () => {
     render(<Button icon="arrow_forward">Login</Button>)
-    expect(screen.getByText('arrow_forward')).toBeInTheDocument()
+    expect(screen.getByTestId('icon-arrow_forward')).toBeInTheDocument()
   })
 
   it('fires onClick when clicked', async () => {

@@ -29,11 +29,11 @@ export function LoginPage() {
   return (
     <AuthLayout media={<AuthHero />}>
       <div className="flex w-full flex-col gap-10">
-        <div className="flex flex-col gap-6 text-offwhite">
+        <div className="flex flex-col gap-4 text-offwhite">
           <h1 className="text-2xl font-semibold lg:text-3xl">Login</h1>
           <p className="text-xl">Boas-vindas! Faça seu login.</p>
+          {error ? <p className="text-vermelho-erro">{error}</p> : null}
         </div>
-        {error ? <p className="text-vermelho-erro">{error}</p> : null}
         <LoginForm onSubmit={handleSubmit} />
       </div>
     </AuthLayout>

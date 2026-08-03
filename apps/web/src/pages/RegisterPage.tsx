@@ -31,11 +31,11 @@ export function RegisterPage() {
   return (
     <AuthLayout media={<AuthHero />}>
       <div className="flex w-full flex-col gap-10">
-        <div className="flex flex-col gap-6 text-offwhite">
+        <div className="flex flex-col gap-4 text-offwhite">
           <h1 className="text-2xl font-semibold lg:text-3xl">Cadastro</h1>
           <p className="text-xl">Olá! Preencha seus dados.</p>
+          {error ? <p className="text-vermelho-erro">{error}</p> : null}
         </div>
-        {error ? <p className="text-vermelho-erro">{error}</p> : null}
         <RegisterForm onSubmit={handleSubmit} />
       </div>
     </AuthLayout>

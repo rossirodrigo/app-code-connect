@@ -22,6 +22,6 @@ describe('TextLink', () => {
         </TextLink>
       </MemoryRouter>,
     )
-    expect(screen.getByText('assignment')).toBeInTheDocument()
+    expect(screen.getByTestId('icon-assignment')).toBeInTheDocument()
   })
 })
